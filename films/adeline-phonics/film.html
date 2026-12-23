@@ -86,7 +86,7 @@ const SCENES = [
   { chapter: 'C1', from: 0, to: CUES.blend, draw: lettersLand, action: 'c, a and t drop onto the ruled line one by one', amb: { kind: 'room', gain: 0.012 } },
   { chapter: 'C1', from: CUES.blend, to: CUES.map, draw: catJoins, action: 'the thread joins the three sounds and closes into a cat', amb: { kind: 'room', gain: 0.012 } },
   { chapter: 'C1', from: CUES.map, to: CUES.brand, draw: mapJoins, action: 'the thread joins m, a, t and a mat unrolls', in: { type: 'slide', dur: 0.7 }, amb: { kind: 'room', gain: 0.012 } },
-  { chapter: 'C1', from: CUES.brand, to: CUES.end, draw: brandSigns, action: 'the thread underlines the brand name', amb: { kind: 'room', gain: 0.012 } },
+  { chapter: 'C1', from: CUES.brand, to: CUES.end, draw: brandSigns, action: 'the cat jumps onto the mat, the thread underlines the brand name', in: { type: 'dissolve', dur: 0.4 }, amb: { kind: 'room', gain: 0.012 } },
 ];
 // made for this film (user's choice): land = a paper piece set down, note = a soft wooden bar, draw = the thread
 // running over paper, fold = one fold of the map opening, chord = the word complete
@@ -207,7 +207,7 @@ function caption(g, S, parts, k = 1) {       // one Korean line; an English word
 // ---- the sound of a letter: three paper rings open from behind it while it is spoken
 function rings(g, x, y, t, at, col) {
   for (let i = 0; i < 3; i++) { const q = (t - at - i * 0.16) / 0.85; if (q <= 0 || q >= 1) continue;
-    g.save(); g.globalAlpha = 0.5 * (1 - q); g.strokeStyle = col; g.lineWidth = 0.022 * (1 - q * 0.6); g.beginPath(); g.arc(x, y, 0.1 + 0.26 * EASE.out(q), 0, TAU); g.stroke(); g.restore(); }
+    g.save(); g.globalAlpha = 0.5 * (1 - q); g.strokeStyle = col; g.lineWidth = 0.022 * (1 - q * 0.6); g.beginPath(); g.arc(x, y, 0.08 + 0.13 * EASE.out(q), 0, TAU); g.stroke(); g.restore(); }
 }
 const hopWave = (t, at, i) => 0.05 * Math.sin(Math.PI * MOTION.at(t, at + i * 0.13, 0.32));   // the finished word jumps letter by letter
 // ---- a letter falls from above and settles on the base line; at = the contact frame
@@ -248,9 +248,9 @@ function catJoins(g, k, t, S) {
     const d = sampled(`M ${xs[2]} ${dy} C ${xs[2] + 0.2} ${dy} 0.4 ${dy + 0.06} 0.38 ${dy + 0.18} C 0.36 ${ty - 0.02} ${tx + 0.07} ${ty - 0.03} ${tx} ${ty}`, 120);
     const go = (at, dur) => EASE.inOut(MOTION.at(t, at, dur));
     thread(g, S, a, go(CUES.blend - 0.1, 0.6)); thread(g, S, b, go(CUES.s2 - 0.5, 0.5)); thread(g, S, c, go(CUES.s3 - 0.5, 0.5)); thread(g, S, d, go(CUES.join + 0.35, 0.5));
+    L.forEach(([, , at], i) => rings(g, xs[i], base - 0.12, t, at, i === 1 ? PALETTE.vowel : PALETTE.letter));   // behind every letter
     L.forEach(([ch, ph, at], i) => {
       const on = MOTION.at(t, at, 0.35), pop = Math.sin(Math.PI * MOTION.at(t, at, 0.4)) * 0.07, col = i === 1 ? PALETTE.vowel : PALETTE.letter;
-      rings(g, xs[i], base - 0.12, t, at, col);
       glyph(g, S, ch, xs[i], base - hopWave(t, CUES.say1, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
       if (on > 0) {
         dot(g, S, xs[i], dy, 0.021 * MOTION.back(on), col);
@@ -278,10 +278,11 @@ function mapJoins(g, k, t, S) {
     thread(g, S, seg(xs[0], xs[1]), go(CUES.m2 - 0.5, 0.5)); thread(g, S, seg(xs[1], xs[2]), go(CUES.m3 - 0.5, 0.5));
     // up the right side into the corner of the mat
     thread(g, S, sampled(`M ${xs[2]} ${dy} C ${xs[2] + 0.13} ${dy + 0.01} 0.44 ${dy - 0.04} 0.43 ${dy - 0.2} C 0.42 -0.14 0.4 -0.25 0.25 -0.268`, 120), go(CUES.joinMap + 0.2, 0.6));
+    L.forEach(([, , at], i) => rings(g, xs[i], base - 0.12, t, at, i === 1 ? PALETTE.vowel : PALETTE.letter));   // behind every letter
     L.forEach(([ch, ph, at], i) => {
       const on = MOTION.at(t, at, 0.35), pop = Math.sin(Math.PI * MOTION.at(t, at, 0.4)) * 0.07, col = i === 1 ? PALETTE.vowel : PALETTE.letter, land = CUES.map + 0.45 + 0.15 * i;
       if (t < land + 0.6) drop(g, S, ch, xs[i], base, size, col, t, land, 60 + i);
-      else rings(g, xs[i], base - 0.11, t, at, col), glyph(g, S, ch, xs[i], base - hopWave(t, CUES.say2, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
+      else glyph(g, S, ch, xs[i], base - hopWave(t, CUES.say2, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
       if (on > 0) { dot(g, S, xs[i], dy, 0.021 * MOTION.back(on), col); glyph(g, S, ph, lerp(xs[i], (i - 1) * 0.24 - 0.02, join), dy + 0.115, 0.088, col, { alpha: on }); }
     });
     matRug(g, S, -0.06, -0.27, 0.62, MOTION.at(t, CUES.unfold, 0.8));
@@ -297,9 +298,10 @@ function brandSigns(g, k, t, S) {
   const cam = CAM.base(), u = t - CUES.brand; CAM.dolly(cam, EASE.out(k), 1.05, 1.0);
   plane(g, S, cam, 0, (g) => {
     g.translate(0, 0.13); page(g, S, -0.06, 0.2);
-    const c = MOTION.at(u, 0.2, 0.05), m = 1;
-    if (m > 0) matRug(g, S, 0, -0.335, 0.72, MOTION.at(u, -0.25, 0.65));
-    if (c > 0) { const hop = 0.035 * Math.abs(Math.sin(Math.PI * clamp((u - 2.8) / 0.5) * 2)); g.save(); g.translate(-0.02, -0.41 - hop - 0.35 * (1 - EASE.in(MOTION.at(u, 0.2, 0.3)))); g.rotate(0.05 * Math.sin(t * 3.4)); cat(g, S, 0, 0, 0.0017, 1, t); g.restore(); }
+    const c = MOTION.at(u, 0.2, 0.05);
+    const mv = EASE.inOut(MOTION.at(u, 0.05, 0.45));       // the open mat of the last scene glides to its place
+    matRug(g, S, lerp(-0.063, 0, mv), lerp(-0.387, -0.335, mv), lerp(0.651, 0.72, mv), 1);
+    if (c > 0) { const hop = 0.035 * Math.abs(Math.sin(Math.PI * clamp((u - 2.8) / 0.5) * 2)); g.save(); g.translate(-0.02, -0.41 - hop - 0.7 * (1 - EASE.in(MOTION.at(u, 0.2, 0.3)))); g.rotate(0.05 * Math.sin(t * 3.4)); cat(g, S, 0, 0, 0.0017, 1, t); g.restore(); }
     [...'애들린클래스'].forEach((ch, i) => {    // the name is set down syllable by syllable, then a wave runs through it
       const q = MOTION.at(u, 0.15 + i * 0.1, 0.3), wave = 0.022 * Math.sin(u * 4 - i * 0.8) * MOTION.at(u, 1.1, 0.4);
       if (q > 0) glyph(g, S, ch, (i - 2.5) * 0.138, -0.1 - 0.09 * (1 - MOTION.back(q)) - wave, 0.158, PALETTE.letter, { role: 'text', weight: 400, shadow: true, alpha: clamp(q * 3) });

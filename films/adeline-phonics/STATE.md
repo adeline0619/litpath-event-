@@ -2,7 +2,7 @@
 
 Read this first in a new session, after loading the cinecode skill (Claude Code: the Skill tool, never a plain read of SKILL.md), then `python3 /root/.claude/skills/cinecode/scripts/init_film.py . --update-tools` silently (the kit's newest tools). Kit: /root/.claude/skills/cinecode · Method: `/root/.claude/skills/cinecode/references/quick-mode.md`
 
-- **Phase:** 4 Draft
+- **Phase:** delivered
 - **Format source:** <none · saved format name (FORMAT.md)>
 - **Purpose:** ad & product (`/root/.claude/skills/cinecode/references/purpose-ad.md`)
 - **Idea:** 20초 영어교육 릴스. 주제: 파닉스, 소리를 연결하면 단어가 됩니다. 0-4 c,a,t 하나씩 등장 / 4-10 /k/ /æ/ /t/ 연결해 cat / 10-16 m,a,t 연결해 mat (user changed map to mat) / 16-20 브랜드명과 슬로건 (user)
@@ -21,11 +21,11 @@ Read this first in a new session, after loading the cinecode skill (Claude Code:
 - **Key moments:** 8.5 cat closes (thread chime) · 14.5 mat unrolls · **Thesis line:** 소리를 연결하면 단어가 됩니다 (user) · **Ending:** brand and slogan
 - **On-screen names:** 애들린클래스
 - **Sound design:** <ambience per scene · SFX cues · ROOM · arrangement (sections × parts) · lead timbre>
-- **Last output:** renders/draft-v5.mp4 (half size) with the user's voice; all eight sounds measured on their cues; listening note sent yes
-- **Open notes:** the bars under /k/ and both /t/ lowered in film.html after draft v5 (they masked the consonants): goes into the final, check with logs/verify.py
+- **Last output:** renders/film-v1.mp4 = the final, 1080x1920, voice in, viewer approved v6
+- **Open notes:** none open · offered: a descriptor on the end card (the wording is the user's)
 - **Revision round:** 0 of 2 <!-- a re-plan (new scenes or a new length) is shown as a new plan + one still per scene; it does not count as a round -->
 - **Re-plans:** <none · date: what changed, stills approved>
-- **Next action:** on the user's OK: make.py final; voice files live only in audio/ on this machine
+- **Next action:** none, unless the user sends notes
 
 ## Log
 | Date | What | File |
