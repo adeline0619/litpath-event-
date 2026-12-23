@@ -64,7 +64,7 @@ const TYPE = {
     text: { family: 'Jua', files: { 400: 'fonts/Jua-Regular.ttf' } },
     mono: null,
   },
-  check: { strings: { display: ['cat mat /k/ /æ/ /t/ /m/'], text: ['애들린클래스', SLOGAN, '이어서 읽으면 이번에는 글자 세 개가 있어요 마다 소리'] }, sizes: { text: 0.06 } },
+  check: { strings: { display: ['cat mat /k/ /æ/ /t/ /m/'], text: ['애들린클래스 파닉스', SLOGAN, '이어서 읽으면 이번에는 글자 세 개가 있어요 마다 소리'] }, sizes: { text: 0.06 } },
 };
 
 const CUES = { c: 0.15, a: 1.4, t: 2.6, blend: 4, s1: 4.5, s2: 5.5, s3: 6.5, join: 7.5, say1: 8.5, word: 9.6,
@@ -107,7 +107,7 @@ const SFX = [
   { at: CUES.unfold, voice: 'draw', dur: 0.75, gain: 0.2, wet: 0.15 }, { at: CUES.unfold + 0.75, voice: 'land', gain: 0.45, wet: 0.15 },
   { at: CUES.pin, voice: 'chord', notes: ['D5', 'A5', 'D6'], gain: 0.34, wet: 0.3 },
   { at: CUES.brand, voice: 'draw', dur: 0.4, gain: 0.14 }, { at: CUES.brand + 0.5, voice: 'land', gain: 0.55, wet: 0.12 },
-  { at: CUES.brand + 0.7, voice: 'draw', dur: 0.9, gain: 0.08 },
+  { at: CUES.brand + 0.9, voice: 'draw', dur: 0.8, gain: 0.08 },
   { at: CUES.brand + 1.5, voice: 'chord', notes: ['G4', 'C5', 'E5', 'G5', 'C6'], gain: 0.34, wet: 0.35, spread: 0.09 },
   { at: CUES.brand + 2.8, voice: 'note', note: 'G5', gain: 0.2, wet: 0.35 }, { at: CUES.brand + 3.0, voice: 'note', note: 'C6', gain: 0.2, wet: 0.35 },
 ];
@@ -297,7 +297,7 @@ function brandSigns(g, k, t, S) {
   // settle, 4 s, ease-out, on the brand name
   const cam = CAM.base(), u = t - CUES.brand; CAM.dolly(cam, EASE.out(k), 1.05, 1.0);
   plane(g, S, cam, 0, (g) => {
-    g.translate(0, 0.13); page(g, S, -0.06, 0.2);
+    g.translate(0, 0.13); page(g, S, 0.125, 0.19);
     const c = MOTION.at(u, 0.2, 0.05);
     const mv = EASE.inOut(MOTION.at(u, 0.05, 0.45));       // the open mat of the last scene glides to its place
     matRug(g, S, lerp(-0.063, 0, mv), lerp(-0.387, -0.335, mv), lerp(0.651, 0.72, mv), 1);
@@ -306,8 +306,12 @@ function brandSigns(g, k, t, S) {
       const q = MOTION.at(u, 0.15 + i * 0.1, 0.3), wave = 0.022 * Math.sin(u * 4 - i * 0.8) * MOTION.at(u, 1.1, 0.4);
       if (q > 0) glyph(g, S, ch, (i - 2.5) * 0.138, -0.1 - 0.09 * (1 - MOTION.back(q)) - wave, 0.158, PALETTE.letter, { role: 'text', weight: 400, shadow: true, alpha: clamp(q * 3) });
     });
-    g.save(); g.translate(0, 0.02); thread(g, S, UNDER(), EASE.inOut(MOTION.at(u, 0.7, 0.9))); g.restore();
-    glyph(g, S, SLOGAN, 0, 0.185, 0.07, PALETTE.ink, { role: 'text', weight: 400, alpha: MOTION.at(u, 1.2, 0.4) });
+    [...'파닉스'].forEach((ch, i) => {           // the second line of the name, in the vowel's orange
+      const q = MOTION.at(u, 0.8 + i * 0.1, 0.3), wave = 0.022 * Math.sin(u * 4 - (i + 1.5) * 0.8) * MOTION.at(u, 1.4, 0.4);
+      if (q > 0) glyph(g, S, ch, (i - 1) * 0.138, 0.085 - 0.09 * (1 - MOTION.back(q)) - wave, 0.158, PALETTE.vowel, { role: 'text', weight: 400, shadow: true, alpha: clamp(q * 3) });
+    });
+    g.save(); g.translate(0, 0.19); thread(g, S, UNDER(), EASE.inOut(MOTION.at(u, 0.9, 0.8))); g.restore();
+    glyph(g, S, SLOGAN, 0, 0.335, 0.07, PALETTE.ink, { role: 'text', weight: 400, alpha: MOTION.at(u, 1.2, 0.4) });
   });
 }
 

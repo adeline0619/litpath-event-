@@ -19,10 +19,10 @@ Read this first in a new session, after loading the cinecode skill (Claude Code:
 - **Chapters (internal, over 60 s only):** <C1 0:00-0:20 · → C2 via … > · **Motifs:** <what travels and how it transforms>
 - **Beats:** 0-4 letters drop · 4-10 k æ t joined, cat · 10-16 m æ t joined, mat · 16-20 brand
 - **Key moments:** 8.5 cat closes (thread chime) · 14.5 mat unrolls · **Thesis line:** 소리를 연결하면 단어가 됩니다 (user) · **Ending:** brand and slogan
-- **On-screen names:** 애들린클래스
+- **On-screen names:** 애들린클래스 파닉스
 - **Sound design:** <ambience per scene · SFX cues · ROOM · arrangement (sections × parts) · lead timbre>
-- **Last output:** renders/film-v1.mp4 = the final, 1080x1920, voice in, viewer approved v6
-- **Open notes:** none open · offered: a descriptor on the end card (the wording is the user's)
+- **Last output:** renders/film-v2.mp4 = the final, 1080x1920, end card "애들린클래스 파닉스" (user)
+- **Open notes:** none
 - **Revision round:** 0 of 2 <!-- a re-plan (new scenes or a new length) is shown as a new plan + one still per scene; it does not count as a round -->
 - **Re-plans:** <none · date: what changed, stills approved>
 - **Next action:** none, unless the user sends notes
