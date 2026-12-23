@@ -67,9 +67,18 @@ const TYPE = {
   check: { strings: { display: ['cat mat /k/ /æ/ /t/ /m/'], text: ['애들린클래스', SLOGAN, '이어서 읽으면 이번에는 글자 세 개가 있어요 마다 소리'] }, sizes: { text: 0.06 } },
 };
 
-const CUES = { c: 0.15, a: 1.4, t: 2.6, blend: 4, s1: 4.5, s2: 5.5, s3: 6.5, join: 7.5, word: 9.1,
-               map: 10, m1: 11, m2: 12, m3: 13, joinMap: 13.75, unfold: 14.5, pin: 15.3, brand: 16, end: DURATION };
-const VO = [];
+const CUES = { c: 0.15, a: 1.4, t: 2.6, blend: 4, s1: 4.5, s2: 5.5, s3: 6.5, join: 7.5, say1: 8.5, word: 9.6,
+               map: 10, m1: 11, m2: 12, m3: 13, joinMap: 13.75, say2: 14.5, unfold: 14.5, pin: 15.7, brand: 16, end: DURATION };
+const VO = [                                // the teacher's own recording, cut from audio/vo/take1.m4a
+  { id: 'VO1', at: 4.47, dur: 0.56 },   // k
+  { id: 'VO2', at: 5.47, dur: 0.83 },   // ae1
+  { id: 'VO3', at: 6.47, dur: 0.32 },   // t1
+  { id: 'VO4', at: 8.47, dur: 1.18 },   // cat
+  { id: 'VO5', at: 10.97, dur: 0.79 },   // m
+  { id: 'VO6', at: 11.97, dur: 0.87 },   // ae2
+  { id: 'VO7', at: 12.97, dur: 0.31 },   // t2
+  { id: 'VO8', at: 14.47, dur: 1.23 },   // mat
+];
 const CAPTIONS = null;
 const CAPTION_STYLE = { role: 'text', accentRole: 'display', size: 0.062, caps: false, ink: PALETTE.ink, hi: PALETTE.ink, accent: PALETTE.accent, punch: 0.07 };
 
@@ -83,17 +92,17 @@ const SCENES = [
 // running over paper, fold = one fold of the map opening, chord = the word complete
 const SFX = [
   ...[CUES.c, CUES.a, CUES.t].map((at) => ({ at, voice: 'land', gain: 0.6, wet: 0.12 })),
-  { at: CUES.s1, voice: 'note', note: 'C5', gain: 0.42 }, { at: CUES.s2 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
-  { at: CUES.s2, voice: 'note', note: 'E5', gain: 0.42 }, { at: CUES.s3 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
-  { at: CUES.s3, voice: 'note', note: 'G5', gain: 0.42 },
+  { at: CUES.s1, voice: 'note', note: 'C5', gain: 0.12 }, { at: CUES.s2 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
+  { at: CUES.s2, voice: 'note', note: 'E5', gain: 0.24 }, { at: CUES.s3 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
+  { at: CUES.s3, voice: 'note', note: 'G5', gain: 0.07 },
   ...['C5', 'E5', 'G5'].map((note, i) => ({ at: CUES.join + 0.25 * i, voice: 'note', note, gain: 0.3 })),
   { at: CUES.join + 0.8, voice: 'draw', dur: 0.9, gain: 0.08 },
   { at: CUES.word, voice: 'chord', notes: ['C5', 'G5', 'C6'], gain: 0.34, wet: 0.3 },
   { at: CUES.map - 0.3, voice: 'draw', dur: 0.6, gain: 0.12 },
   ...[0.45, 0.6, 0.75].map((d) => ({ at: CUES.map + d, voice: 'land', gain: 0.4, wet: 0.12 })),
-  { at: CUES.m1, voice: 'note', note: 'D5', gain: 0.42 }, { at: CUES.m2 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
-  { at: CUES.m2, voice: 'note', note: 'F#5', gain: 0.42 }, { at: CUES.m3 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
-  { at: CUES.m3, voice: 'note', note: 'A5', gain: 0.42 },
+  { at: CUES.m1, voice: 'note', note: 'D5', gain: 0.24 }, { at: CUES.m2 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
+  { at: CUES.m2, voice: 'note', note: 'F#5', gain: 0.24 }, { at: CUES.m3 - 0.5, voice: 'draw', dur: 0.5, gain: 0.07 },
+  { at: CUES.m3, voice: 'note', note: 'A5', gain: 0.05 },
   ...['D5', 'F#5', 'A5'].map((note, i) => ({ at: CUES.joinMap + 0.2 * i, voice: 'note', note, gain: 0.3 })),
   { at: CUES.unfold, voice: 'draw', dur: 0.75, gain: 0.2, wet: 0.15 }, { at: CUES.unfold + 0.75, voice: 'land', gain: 0.45, wet: 0.15 },
   { at: CUES.pin, voice: 'chord', notes: ['D5', 'A5', 'D6'], gain: 0.34, wet: 0.3 },
@@ -242,7 +251,7 @@ function catJoins(g, k, t, S) {
     L.forEach(([ch, ph, at], i) => {
       const on = MOTION.at(t, at, 0.35), pop = Math.sin(Math.PI * MOTION.at(t, at, 0.4)) * 0.07, col = i === 1 ? PALETTE.vowel : PALETTE.letter;
       rings(g, xs[i], base - 0.12, t, at, col);
-      glyph(g, S, ch, xs[i], base - hopWave(t, CUES.word, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
+      glyph(g, S, ch, xs[i], base - hopWave(t, CUES.say1, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
       if (on > 0) {
         dot(g, S, xs[i], dy, 0.021 * MOTION.back(on), col);
         glyph(g, S, ph, lerp(xs[i], (i - 1) * 0.24 - 0.04, join), dy + 0.115, 0.088, col, { alpha: on });
@@ -272,7 +281,7 @@ function mapJoins(g, k, t, S) {
     L.forEach(([ch, ph, at], i) => {
       const on = MOTION.at(t, at, 0.35), pop = Math.sin(Math.PI * MOTION.at(t, at, 0.4)) * 0.07, col = i === 1 ? PALETTE.vowel : PALETTE.letter, land = CUES.map + 0.45 + 0.15 * i;
       if (t < land + 0.6) drop(g, S, ch, xs[i], base, size, col, t, land, 60 + i);
-      else rings(g, xs[i], base - 0.11, t, at, col), glyph(g, S, ch, xs[i], base - hopWave(t, CUES.pin, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
+      else rings(g, xs[i], base - 0.11, t, at, col), glyph(g, S, ch, xs[i], base - hopWave(t, CUES.say2, i), size, col, { shadow: true, sx: 1 - pop * 0.4, sy: 1 + pop });
       if (on > 0) { dot(g, S, xs[i], dy, 0.021 * MOTION.back(on), col); glyph(g, S, ph, lerp(xs[i], (i - 1) * 0.24 - 0.02, join), dy + 0.115, 0.088, col, { alpha: on }); }
     });
     matRug(g, S, -0.06, -0.27, 0.62, MOTION.at(t, CUES.unfold, 0.8));

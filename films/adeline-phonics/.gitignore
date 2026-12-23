@@ -30,3 +30,6 @@ logs/*
 !logs/film-map-version.html
 review/stills-*
 review/.*
+# the user's voice stays on this machine
+audio/
+*.m4a
